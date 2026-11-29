@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0-who-icmr-redcross",
+  "immutable_guardrail": "SPOKEN_TEXT_MUST_NOT_BE_LLM_GENERATED",
+  "failsafe_low_confidence": {
+    "node_id": "FAILSAFE_BINARY_CHECK",
+    "speech_rate": 0.78,
+    "spoken_en": "Stay calm. Do not move the injured person. Are they breathing normally? Say Yes or No.",
+    "spoken_te": "కంగారు పడకండి. గాయపడిన వారిని కదపకండి. వారు సాధారణంగా శ్వాస తీసుకుంటున్నారా? అవును లేదా కాదు అని చెప్పండి.",
+    "spoken_hi": "घबराएं नहीं। घायल व्यक्ति को हिलाएं नहीं। क्या वे सामान्य रूप से सांस ले रहे हैं? हां या नहीं बोलें।"
+  },
+  "protocols": {
+    "SNAKEBITE": {
+      "initial_node": "SB_01_IMMOBILIZE",
+      "nodes": {
+        "SB_01_IMMOBILIZE": {
+          "spoken_en": "Listen to me very carefully. Do not wrap a tight cloth around it. Do not cut or suck the wound. Keep the person completely still and calm.",
+          "spoken_te": "నా మాట చాలా జాగ్రత్తగా వినండి. గట్టిగా గుడ్డ కట్టవద్దు. గాయాన్ని కోయవద్దు లేదా పీల్చవద్దు. వారిని పూర్తిగా కదలకుండా ప్రశాంతంగా ఉంచండి.",
+          "spoken_hi": "मेरी बात बहुत ध्यान से सुनें। कसकर कपड़ा न बांधें। घाव को काटें या चूसें नहीं। व्यक्ति को बिल्कुल स्थिर और शांत रखें।",
+          "next_on_movement": "SB_02_LOG_TIME"
+        },
+        "SB_02_LOG_TIME": {
+          "spoken_en": "Get them to sit or lie down right now. Do not let them walk. Keep the bitten limb below heart level and note the exact time of the bite.",
+          "spoken_te": "వారిని వెంటనే కూర్చోబెట్టండి లేదా పడుకోబెట్టండి. నడవనివ్వకండి. కాటు వేసిన భాగాన్ని గుండె స్థాయి కంటే కింద ఉంచి, కాటు వేసిన సమయాన్ని గుర్తుంచుకోండి.",
+          "spoken_hi": "उन्हें तुरंत बैठाएं या लिटा दें। चलने न दें। काटे गए अंग को दिल के स्तर से नीचे रखें और काटने का सही समय नोट करें।"
+        }
+      }
+    },
+    "CARDIAC_ARREST": {
+      "initial_node": "CA_01_CHECK",
+      "nodes": {
+        "CA_01_CHECK": {
+          "spoken_en": "Tap their shoulders firmly and shout to check responsiveness. Check for normal breathing. Tell me if this is an adult, child, or infant under one year.",
+          "spoken_te": "వారి భుజాలను తట్టి గట్టిగా పిలవండి. సాధారణ శ్వాస ఉందో లేదో చూడండి. వారు పెద్దవారా, పిల్లలా, లేదా ఒక సంవత్సరం లోపు శిశువా చెప్పండి.",
+          "spoken_hi": "उनके कंधों को थपथपाएं और जोर से पुकारें। सामान्य सांस की जांच करें। बताएं कि यह वयस्क है, बच्चा है, या एक साल से छोटा शिशु है।"
+        },
+        "CA_02_ADULT_CHILD_CPR": {
+          "cpr_bpm": 110,
+          "spoken_en": "Place the heel of one hand in the center of the chest, other hand on top. Push hard and fast at 100 to 120 beats per minute, at least two inches deep for adults or one third chest depth for a child.",
+          "spoken_te": "ఛాతీ మధ్యలో ఒక చేయి ఉంచి, దానిపై రెండో చేయి ఉంచండి. నిమిషానికి 100 నుండి 120 సార్లు గట్టిగా, వేగంగా నొక్కండి.",
+          "spoken_hi": "छाती के बीच में एक हाथ रखें और दूसरा हाथ उसके ऊपर रखें। प्रति मिनट 100 से 120 बार जोर से और तेजी से दबाएं।"
+        },
+        "CA_03_INFANT_CPR": {
+          "cpr_bpm": 110,
+          "spoken_en": "For an infant under one year, place two fingers in the center of the chest just below the nipple line. Press gently and fast about one and a half inches deep at 100 to 120 beats per minute.",
+          "spoken_te": "ఒక సంవత్సరం లోపు శిశువుకు ఛాతీ మధ్యలో చనుమొనల రేఖకు కొంచెం కింద రెండు వేళ్లతో నిమిషానికి 100 నుండి 120 సార్లు నొక్కండి.",
+          "spoken_hi": "एक साल से छोटे शिशु के लिए छाती के बीच निप्पल लाइन के ठीक नीचे दो उंगलियों से प्रति मिनट 100 से 120 बार दबाएं।"
+        }
+      }
+    },
+    "CHOKING": {
+      "initial_node": "CH_01_ASSESS",
+      "nodes": {
+        "CH_01_ASSESS": {
+          "spoken_en": "Can the person cough, cry, or speak? Tell me if they are conscious, unconscious, or an infant under one year.",
+          "spoken_te": "వారు దగ్గగలరా, ఏడవగలరా లేదా మాట్లాడగలరా? వారు స్పృహలో ఉన్నారా, అపస్మారక స్థితిలో ఉన్నారా, లేదా ఒక సంవత్సరం లోపు శిశువా చెప్పండి.",
+          "spoken_hi": "क्या व्यक्ति खांस, रो या बोल सकता है? बताएं कि वे होश में हैं, बेहोश हैं, या एक साल से छोटा शिशु है।"
+        },
+        "CH_02_CONSCIOUS_ADULT_CHILD": {
+          "spoken_en": "Lean the person forward. Give five firm back blows between the shoulder blades with the heel of your hand, followed by five quick inward and upward abdominal thrusts above the navel.",
+          "spoken_te": "వారిని ముందుకు వంచి, వీపు మధ్యలో అరచేతితో ఐదు గట్టి దెబ్బలు వేయండి. తర్వాత బొడ్డు పైన ఐదు సార్లు లోపలికి, పైకి గట్టిగా నొక్కండి.",
+          "spoken_hi": "व्यक्ति को आगे झुकाएं। कंधों के बीच हथेली से पांच तेज थपकियां दें, फिर नाभि के ऊपर अंदर और ऊपर की ओर पांच पेट के दबाव दें।"
+        },
+        "CH_03_CONSCIOUS_INFANT": {
+          "spoken_en": "Support the infant face down along your forearm, head lower than the chest. Give five gentle back blows between the shoulder blades, then turn face up and give five two-finger chest thrusts.",
+          "spoken_te": "శిశువు తల ఛాతీ కంటే కింద ఉండేలా మీ చేతిపై బోర్లా పడుకోబెట్టి వీపుపై ఐదు మెల్లని దెబ్బలు వేయండి. తర్వాత వెల్లకిలా తిప్పి ఛాతీపై రెండు వేళ్లతో ఐదు సార్లు నొక్కండి.",
+          "spoken_hi": "शिशु का सिर छाती से नीचे रखते हुए अपनी बांह पर उल्टा लिटाएं और पीठ पर पांच हल्की थपकियां दें। फिर सीधा लिटाकर छाती पर दो उंगलियों से पांच दबाव दें।"
+        },
+        "CH_04_UNCONSCIOUS": {
+          "cpr_bpm": 110,
+          "spoken_en": "Lower them gently onto a flat surface and begin chest compressions immediately. Open the airway and remove an object only if clearly visible. Never perform a blind finger sweep.",
+          "spoken_te": "వారిని చదునైన నేలపై పడుకోబెట్టి వెంటనే ఛాతీ నొక్కడం ప్రారంభించండి. గొంతులో వస్తువు స్పష్టంగా కనిపిస్తేనే తీయండి; చూడకుండా వేలు పెట్టవద్దు.",
+          "spoken_hi": "उन्हें समतल सतह पर लिटाएं और तुरंत छाती दबाना शुरू करें। मुंह खोलकर जांचें और वस्तु साफ दिखने पर ही निकालें; बिना देखे उंगली न डालें।"
+        }
+      }
+    }
+  }
+}
