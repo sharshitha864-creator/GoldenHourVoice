@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+android/build/
+android/.gradle/
+.env
+*.keystore
+*.jks
+*.gguf
+*.bin
