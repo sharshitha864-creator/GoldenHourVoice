@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "GoldenHourVoice",
+    "slug": "goldenhour-voice",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "com.goldenhourvoice.triage",
+      "permissions": [
+        "RECORD_AUDIO",
+        "CALL_PHONE",
+        "SEND_SMS",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "BLUETOOTH_ADVERTISE",
+        "BLUETOOTH_CONNECT",
+        "FOREGROUND_SERVICE"
+      ]
+    }
+  }
+}

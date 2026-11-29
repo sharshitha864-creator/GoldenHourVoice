@@ -1,0 +1,8 @@
+services:
+  goldenhour-verify:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - CI=true
+    command: npm test
